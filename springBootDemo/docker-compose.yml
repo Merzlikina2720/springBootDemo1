@@ -1,0 +1,22 @@
+services:
+  devapp:
+    image: devapp
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    build:
+      context: .
+      args:
+        SERVER_PORT: 8080
+
+  prodapp:
+    image: prodapp
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    build:
+      context: .
+      args:
+        SERVER_PORT: 8081
